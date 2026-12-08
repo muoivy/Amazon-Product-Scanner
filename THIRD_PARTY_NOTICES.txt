@@ -1,0 +1,8 @@
+Amazon Product Scanner includes SheetJS Community Edition (xlsx) 0.18.5.
+
+SheetJS Community Edition is distributed under the Apache License 2.0.
+A copy of the license is included at:
+  licenses/Apache-2.0.txt
+
+Project information:
+  https://sheetjs.com/

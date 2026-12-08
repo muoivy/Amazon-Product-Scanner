@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./sidepanel.css" />
+    <title>Amazon Product Scanner</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="brand-line">
+          <h1 data-i18n="brand.short">Amazon Product Scanner</h1>
+          <span id="app-version" class="app-version">v—</span>
+        </div>
+        <div class="header-actions">
+          <label class="language-control">
+            <span class="sr-only" data-i18n="language.label">Language</span>
+            <select id="language-select" class="language-select" data-i18n-aria-label="language.label" aria-label="Language">
+              <option value="en">EN</option>
+              <option value="vi">VI</option>
+            </select>
+          </label>
+          <span class="status" id="app-status" data-i18n="app.checkingTab">Checking tab</span>
+        </div>
+      </header>
+
+      <nav class="view-tabs" data-i18n-aria-label="nav.aria" aria-label="Side Panel navigation">
+        <button id="view-results-tab" class="view-tab" type="button" data-view="results" aria-controls="results-view">
+          <span data-i18n="tabs.results">Products</span> <span id="results-tab-count" class="tab-count">0</span>
+        </button>
+        <button id="view-settings-tab" class="view-tab" type="button" data-view="settings" aria-controls="settings-view">
+          <span data-i18n="tabs.settings">Settings</span>
+        </button>
+      </nav>
+
+      <div id="message" class="message hidden" role="status"></div>
+
+      <section id="job-panel" class="job-strip hidden" data-i18n-aria-label="job.panelAria" aria-label="Scan job status">
+        <div class="job-strip-main">
+          <div class="job-copy">
+            <div class="job-title-line">
+              <strong id="job-title">—</strong>
+              <span id="job-status" class="job-status">—</span>
+            </div>
+            <p id="job-meta">—</p>
+            <p id="job-summary" class="job-summary">—</p>
+          </div>
+          <details class="job-details">
+            <summary data-i18n="job.details">Details</summary>
+            <div class="stats-grid">
+              <article><span data-i18n="stats.pages">Pages</span><strong id="stat-pages">0 / 0</strong><small id="stat-current-page" data-i18n="stats.notStarted">Not started</small></article>
+              <article><span data-i18n="stats.checked">Checked</span><strong id="stat-cards">0</strong><small data-i18n="stats.cardsRead">Cards parsed successfully</small></article>
+              <article><span data-i18n="stats.saved">Saved</span><strong id="stat-products">0</strong><small data-i18n="stats.afterDedupe">After dedupe</small></article>
+              <article><span data-i18n="stats.results">Results</span><strong id="stat-passed">0</strong><small data-i18n="stats.afterFilter">After filters</small></article>
+              <article><span data-i18n="stats.rejected">Rejected</span><strong id="stat-rejected">0</strong><small data-i18n="stats.failedScan">Did not match scan criteria</small></article>
+              <article><span data-i18n="stats.selected">Selected</span><strong id="stat-selected">0</strong><small data-i18n="stats.readyExport">Ready to export</small></article>
+              <article><span data-i18n="stats.reload">Needs retry</span><strong id="stat-failed">0</strong><small data-i18n="stats.partialError">Partial / error</small></article>
+            </div>
+            <div id="page-statuses" class="page-statuses"></div>
+          </details>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div id="progress-bar" class="progress-bar"></div></div>
+      </section>
+
+      <div class="view-stack">
+        <section id="results-view" class="app-view results-view" aria-labelledby="view-results-tab">
+          <section id="results-panel" class="results-panel">
+            <header class="results-header">
+              <div class="results-heading">
+                <h2><span id="visible-count">0 / 0</span> <span data-i18n="results.productNoun">products</span></h2>
+                <p id="results-summary" class="results-summary" data-i18n="results.noResults">No scan results yet.</p>
+              </div>
+              <div class="results-header-actions">
+                <button id="select-visible" class="secondary-button compact-action" type="button" data-i18n="results.selectVisible">Select visible</button>
+                <button id="unselect-visible" class="text-button compact-action" type="button" data-i18n="results.unselectVisible">Unselect</button>
+              </div>
+            </header>
+
+            <div class="results-toolbar">
+              <label class="search-field" data-i18n-aria-label="results.searchAria" aria-label="Search product titles">
+                <span class="search-icon">⌕</span>
+                <input id="filter-keyword" type="search" data-i18n-placeholder="results.searchPlaceholder" placeholder="Search titles…" />
+              </label>
+              <select id="result-view" data-i18n-aria-label="results.viewAria" aria-label="Result view">
+                <option value="passed" selected data-i18n="results.viewPassed">Filtered</option>
+                <option value="all" data-i18n="results.viewAll">All collected</option>
+                <option value="selected" data-i18n="results.viewSelected">Selected</option>
+              </select>
+              <select id="sort-select" data-i18n-aria-label="results.sortAria" aria-label="Sort products">
+                <option value="default" data-i18n="sort.default">Default</option>
+                <option value="rank:asc" data-i18n="sort.rankAsc">Rank low → high</option>
+                <option value="rank:desc" data-i18n="sort.rankDesc">Rank high → low</option>
+                <option value="price:asc" data-i18n="sort.priceAsc">Price low → high</option>
+                <option value="price:desc" data-i18n="sort.priceDesc">Price high → low</option>
+                <option value="rating:desc" data-i18n="sort.ratingDesc">Rating high → low</option>
+                <option value="rating:asc" data-i18n="sort.ratingAsc">Rating low → high</option>
+                <option value="reviews:desc" data-i18n="sort.reviewsDesc">Reviews high → low</option>
+                <option value="reviews:asc" data-i18n="sort.reviewsAsc">Reviews low → high</option>
+                <option value="bought:desc" data-i18n="sort.boughtDesc">Bought high → low</option>
+                <option value="bought:asc" data-i18n="sort.boughtAsc">Bought low → high</option>
+              </select>
+              <button id="toggle-filters" class="secondary-button filter-toggle" type="button" aria-expanded="false" aria-controls="filters-drawer">
+                <span data-i18n="filters.button">Filters</span> <span id="filter-count" class="filter-count">0</span>
+              </button>
+            </div>
+
+            <div id="filter-chips" class="filter-chips" aria-live="polite"></div>
+
+            <div id="filters-drawer" class="filters-drawer hidden">
+              <div class="filters-grid">
+                <label>
+                  <span id="filter-price-label" data-i18n="filters.price">Price within scanned range</span>
+                  <div class="range-inputs">
+                    <input id="filter-price-min" type="number" min="0" step="0.01" value="1" />
+                    <b>–</b>
+                    <input id="filter-price-max" type="number" min="0" step="0.01" value="15" />
+                  </div>
+                </label>
+                <label><span id="filter-rating-label" data-i18n="filters.rating">Minimum rating</span><input id="filter-rating-min" type="number" min="0" max="5" step="0.1" value="4.3" /></label>
+                <label><span id="filter-reviews-label" data-i18n="filters.reviews">Minimum reviews</span><input id="filter-reviews-min" type="number" min="0" step="1" value="100" /></label>
+              </div>
+              <p id="result-filter-scope" class="filter-scope-note" data-i18n="filters.scope">Result filters can only narrow the scanned range.</p>
+              <div class="filter-actions">
+                <button id="apply-filters" class="primary-button" type="button" data-i18n="filters.apply">Apply filters</button>
+                <button id="reset-result-filters" class="secondary-button" type="button" data-i18n="filters.reset">Reset to scan criteria</button>
+              </div>
+            </div>
+
+            <div class="list-selection-bar">
+              <label class="select-all-control"><input id="select-all-page" type="checkbox" /> <span data-i18n="selection.allVisible">Select all visible</span></label>
+              <span id="list-selection-count" class="muted">0 selected</span>
+            </div>
+
+            <div id="product-list" class="product-list" role="list">
+              <div class="empty-state" data-i18n="empty.noProducts">No products yet. Open Settings to start a scan.</div>
+            </div>
+
+            <footer class="export-bar">
+              <div class="selection-summary">
+                <strong id="selection-summary">0 selected</strong>
+                <span id="excel-export-status" class="muted"></span>
+              </div>
+              <div class="quick-export-controls">
+                <select id="export-scope" data-i18n-aria-label="export.scopeAria" aria-label="Export data scope">
+                  <option value="selected" data-i18n="export.selected">Selected products</option>
+                  <option value="passed" selected data-i18n="export.filtered">Filtered results</option>
+                  <option value="all" data-i18n="export.all">All products</option>
+                </select>
+                <button id="export-excel" class="excel-button" type="button" disabled data-i18n="export.button">Export Excel</button>
+              </div>
+            </footer>
+          </section>
+        </section>
+
+        <section id="settings-view" class="app-view settings-view hidden" aria-labelledby="view-settings-tab">
+          <section class="panel scan-builder">
+            <div class="panel-heading">
+              <h2 data-i18n="settings.createJob">Create scan job</h2>
+              <button id="refresh-current-tab" class="secondary-button compact-button" type="button" data-i18n="settings.syncTab">↻ Sync tab</button>
+            </div>
+            <div class="current-tab-banner">
+              <span id="current-tab-status" data-i18n="settings.detectingTab">Detecting the current Amazon tab…</span>
+              <a id="source-url-link" class="source-link" target="_blank" rel="noreferrer" data-i18n="settings.openAmazon">Open Amazon ↗</a>
+            </div>
+            <div class="scan-primary-config">
+              <label class="scan-field scan-url-field"><span data-i18n="settings.urlLabel">Amazon Search / Best Sellers URL</span><input id="source-url" type="url" readonly aria-readonly="true" data-i18n-placeholder="settings.urlPlaceholder" placeholder="Open Amazon Search or Best Sellers in the current tab" /></label>
+              <div class="scan-criteria-grid" data-i18n-aria-label="settings.criteriaAria" aria-label="Scan criteria">
+                <label class="scan-field"><span data-i18n="settings.startPage">Start page</span><input id="start-page" type="number" min="1" max="400" value="1" /></label>
+                <label class="scan-field"><span data-i18n="settings.pagesToScan">Pages to scan</span><input id="pages-to-scan" type="number" min="1" max="100" value="3" /></label>
+                <label class="scan-field"><span data-i18n="settings.maxProducts">Product limit</span><input id="max-products" type="number" min="1" max="10000" value="500" /></label>
+                <label class="scan-field"><span data-i18n="settings.priceMin">Min Price ($)</span><input id="price-min" type="number" min="0" step="0.01" value="1" /></label>
+                <label class="scan-field"><span data-i18n="settings.priceMax">Max Price ($) · Default $15</span><input id="price-max" type="number" min="0" step="0.01" value="15" /></label>
+                <label class="scan-field"><span data-i18n="settings.ratingMin">Min Rating</span><input id="rating-min" type="number" min="0" max="5" step="0.1" value="4.3" /></label>
+                <label class="scan-field"><span data-i18n="settings.reviewsMin">Min Reviews</span><input id="reviews-min" type="number" min="0" step="1" value="100" /></label>
+              </div>
+            </div>
+            <details class="exclusion-config">
+              <summary data-i18n="settings.exclusions">Product exclusion criteria</summary>
+              <p data-i18n="settings.exclusionsHelp">The system always excludes titles containing Amazon Grocery. Add more keywords separated by commas.</p>
+              <div class="exclusion-grid">
+                <label><span data-i18n="settings.excludeTitle">Exclude title containing</span><input id="exclude-title-keywords" type="text" data-i18n-placeholder="settings.excludeTitlePlaceholder" placeholder="Example: Amazon Fresh, Renewed" /></label>
+                <label><span data-i18n="settings.excludeCategory">Exclude category containing</span><input id="exclude-category-keywords" type="text" data-i18n-placeholder="settings.excludeCategoryPlaceholder" placeholder="Example: Books, Electronics" /></label>
+              </div>
+            </details>
+            <div class="scan-actions">
+              <button id="start-job" class="primary-button" type="button" data-i18n="actions.start">▶ Start scan</button>
+              <button id="pause-job" class="secondary-button" type="button" disabled data-i18n="actions.pause">Ⅱ Pause</button>
+              <button id="resume-job" class="secondary-button" type="button" disabled data-i18n="actions.resume">▶ Resume</button>
+              <button id="stop-job" class="danger-button" type="button" disabled data-i18n="actions.stop">■ Stop</button>
+              <button id="retry-job" class="secondary-button" type="button" disabled data-i18n="actions.retry">↻ Retry failed pages</button>
+              <button id="clear-job" class="text-button clear-job-button" type="button" disabled data-i18n="actions.clear">Delete job</button>
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+    <script src="./xlsx-runtime.js"></script>
+    <script src="./sidepanel.js"></script>
+  </body>
+</html>
