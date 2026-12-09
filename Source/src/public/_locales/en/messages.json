@@ -1,0 +1,14 @@
+{
+   "actionTitle": {
+      "message": "Open Amazon Product Scanner"
+   },
+   "extensionDescription": {
+      "message": "Scan supported Amazon product listing pages, filter results by price, rating and reviews, and export selected products to Excel."
+   },
+   "extensionName": {
+      "message": "Amazon Product Scanner"
+   },
+   "shortName": {
+      "message": "Product Scan"
+   }
+}

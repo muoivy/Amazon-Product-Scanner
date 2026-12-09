@@ -1,0 +1,14 @@
+{
+   "actionTitle": {
+      "message": "Mở tiện ích Quét Sản Phẩm Amazon"
+   },
+   "extensionDescription": {
+      "message": "Quét các trang listing sản phẩm Amazon được hỗ trợ, lọc theo giá, đánh giá, lượt review và xuất sản phẩm đã chọn sang Excel."
+   },
+   "extensionName": {
+      "message": "Quét Sản Phẩm Amazon"
+   },
+   "shortName": {
+      "message": "Quét Amazon"
+   }
+}
